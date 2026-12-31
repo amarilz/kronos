@@ -45,7 +45,13 @@ pub(super) fn draw(frame: &mut Frame<'_>, app: &App, area: Rect) {
         "ISO week {iso_year}-W{iso_week:02} · Total {}",
         study_duration(studied_ms)
     ))];
-    if let Some(monday) = NaiveDate::from_isoywd_opt(iso_year, iso_week, Weekday::Mon)
+    let monday = NaiveDate::from_isoywd_opt(iso_year, iso_week, Weekday::Mon);
+    if let Some(start) = monday
+        && let Some(end) = NaiveDate::from_isoywd_opt(iso_year, iso_week, Weekday::Sun)
+    {
+        content.push(Line::from(format!("{start} – {end}")));
+    }
+    if let Some(monday) = monday
         && let Some(goal) = app
             .weekly_goals
             .iter()
