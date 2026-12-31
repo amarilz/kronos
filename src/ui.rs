@@ -41,7 +41,7 @@ pub(crate) fn draw(frame: &mut Frame<'_>, app: &App) {
     .areas(frame.area());
 
     frame.render_widget(
-        Paragraph::new("Kronos").style(
+        Paragraph::new(concat!("Kronos v", env!("CARGO_PKG_VERSION"))).style(
             Style::default()
                 .fg(Color::Cyan)
                 .add_modifier(Modifier::BOLD),
