@@ -41,12 +41,11 @@ enum Screen {
     EditGoal,
 }
 
-const HOME_ACTIONS: [(&str, char); 5] = [
+const HOME_ACTIONS: [(&str, char); 4] = [
     ("Start timer", 'm'),
     ("Log time", 'a'),
     ("History", 'h'),
     ("Goals", 'g'),
-    ("Quit", 'q'),
 ];
 
 const RANKING_PERIODS: [(&str, Option<i64>); 3] = [
