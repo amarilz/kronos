@@ -775,17 +775,19 @@ mod tests {
         );
         let mut terminal = Terminal::new(TestBackend::new(80, 16))?;
 
-        for (goal, balance, color) in [
-            ("7h 00m", "Behind by 6h 00m", Color::LightRed),
-            ("5h 00m", "Ahead by 0h 30m", Color::Green),
+        for (start, goal, balance, color) in [
+            (last_week, "7h 00m", "Behind by 6h 00m", Color::LightRed),
+            (first_week, "5h 00m", "Ahead by 0h 30m", Color::Green),
         ] {
             terminal.draw(|frame| ui::draw(frame, &app))?;
             let buffer = terminal.backend().buffer().content();
-            let goal_row: String = buffer[240..320].iter().map(|cell| cell.symbol()).collect();
-            let balance_row: String = buffer[320..400].iter().map(|cell| cell.symbol()).collect();
+            let dates: String = buffer[240..320].iter().map(|cell| cell.symbol()).collect();
+            assert!(dates.contains(&format!("{start} – {}", start + Duration::days(6))));
+            let goal_row: String = buffer[320..400].iter().map(|cell| cell.symbol()).collect();
+            let balance_row: String = buffer[400..480].iter().map(|cell| cell.symbol()).collect();
             assert!(goal_row.contains(&format!("Weekly goal  {goal}")));
             assert!(balance_row.contains(balance));
-            assert_eq!(buffer[321].fg, color);
+            assert_eq!(buffer[401].fg, color);
             app.handle_key(key(KeyCode::Left))?;
         }
 
